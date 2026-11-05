@@ -57,8 +57,14 @@ Public Class FRM_MAIN
         Call Application.DoEvents()
 
         TARGET_PROCESS = FUNC_GET_PROCESS(APPLICATION_CONFIG.PROCESS.NAME)
-        Call SUB_VIEW_NOTIFY()
 
+        Dim INT_VID As Integer
+        INT_VID = FUNC_GET_GAME_PAD_KIND_VENDOR_ID(APPLICATION_CONFIG.GAMEPAD.KIND)
+        Dim INT_PID As Integer
+        INT_PID = FUNC_GET_GAME_PAD_KIND_PRODUCT_ID(APPLICATION_CONFIG.GAMEPAD.KIND)
+        USE_GAMEPAD = FUNC_GET_TARGET_FROM_VPID(INT_VID, INT_PID)
+
+        Call SUB_VIEW_NOTIFY()
 
         Call Application.DoEvents()
         BLN_DO_EVENTS = False
@@ -75,8 +81,17 @@ Public Class FRM_MAIN
     End Sub
 
     Private Sub SUB_SETTING()
+        Dim STR_MESSAGE As String
+        STR_MESSAGE = ""
+        With APPLICATION_CONFIG.PROCESS
+            STR_MESSAGE &= "PROCESS_NAME:" & .NAME & System.Environment.NewLine
+        End With
+        With APPLICATION_CONFIG.GAMEPAD
+            STR_MESSAGE &= "GAMEPAD_XINPUT_ID:" & .XINPUT_ID & System.Environment.NewLine
+            STR_MESSAGE &= "GAMEPAD_KIND:" & .KIND & "-" & FUNC_GET_GAME_PAD_KIND_NAME(.KIND) & System.Environment.NewLine
+        End With
 
-        Call MessageBox.Show("未実装！")
+        Call MessageBox.Show(STR_MESSAGE)
     End Sub
 
     Private Sub SUB_CLOSE()
