@@ -1,0 +1,4 @@
+﻿Module MOD_VARIABLE
+    Public APPLICATION_CONFIG As SRT_CONFIG
+    Public TARGET_PROCESS() As Process
+End Module
