@@ -46,6 +46,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="My Project\新しいフォルダー\" />
     <Folder Include="RES\ICO\" />
   </ItemGroup>
 

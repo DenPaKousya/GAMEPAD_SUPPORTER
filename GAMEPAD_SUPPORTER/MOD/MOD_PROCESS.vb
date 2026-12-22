@@ -19,4 +19,18 @@
         Return SRT_RET
     End Function
 
+    Public Function FUNC_CHECK_PROCESS(ByRef PRC_CURRENT As Process(), ByRef PRC_CHECK As Process()) As Boolean
+
+        If Not (PRC_CURRENT.Length = PRC_CHECK.Length) Then
+            Return True
+        End If
+
+        For i = 1 To (PRC_CURRENT.Length - 1)
+            If Not (PRC_CURRENT(i).Id = PRC_CHECK(i).Id) Then
+                Return True
+            End If
+        Next
+
+        Return False
+    End Function
 End Module

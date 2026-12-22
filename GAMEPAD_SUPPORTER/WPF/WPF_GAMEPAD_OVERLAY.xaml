@@ -1,0 +1,139 @@
+﻿<Window x:Class="WPF_GAMEPAD_OVERLAY"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GAMEPAD_SUPPORTER"
+        mc:Ignorable="d"
+        Title="WPF_GAMEPAD_OVERLAY" Height="180" Width="320"	
+		WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+		>
+	<Window.Resources>
+		<!-- ボタン共通スタイル（背景透過時もこのボタン自体は半透明を維持する） -->
+		<Style x:Key="PadButtonStyle" TargetType="Border">
+			<Setter Property="Background" Value="#88333333"/>
+			<Setter Property="BorderBrush" Value="#AAFFFFFF"/>
+			<Setter Property="BorderThickness" Value="1.5"/>
+			<Setter Property="CornerRadius" Value="15"/>
+			<Setter Property="Width" Value="30"/>
+			<Setter Property="Height" Value="30"/>
+		</Style>
+		<Style x:Key="PadLabelStyle" TargetType="TextBlock">
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+			<Setter Property="FontSize" Value="12"/>
+			<Setter Property="HorizontalAlignment" Value="Center"/>
+			<Setter Property="VerticalAlignment" Value="Center"/>
+		</Style>
+	</Window.Resources>
+	<!-- 全体の半透明ベース枠（ドラッグ移動可能） -->
+	<Border x:Name="MainBorder" Background="#99141414" CornerRadius="12" BorderBrush="#66FFFFFF" BorderThickness="1" Padding="10">
+		<Grid>
+			<!-- 白背景でも文字とボタンの枠がクッキリ見える影効果 -->
+			<Grid.Effect>
+				<DropShadowEffect Color="Black" Direction="315" ShadowDepth="1.5" BlurRadius="2" Opacity="1" />
+			</Grid.Effect>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="22"/>
+				<!-- 1行目：ヘッダー（背景透過・✕ボタン） -->
+				<RowDefinition Height="28"/>
+				<!-- 2行目：LT / LB / RB / RT -->
+				<RowDefinition Height="*"/>
+				<!-- 3行目：十字キー / システム / ABXY -->
+			</Grid.RowDefinitions>
+
+			<StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0,2">
+				<CheckBox x:Name="ChkTransparent"
+                          Content="透過"
+                          Foreground="White"
+                          FontSize="11"
+                          VerticalAlignment="Center"
+                          Margin="0,0,8,0"
+                          Checked="ChkTransparent_Changed"
+                          Unchecked="ChkTransparent_Changed"/>
+				<Button Content="✕" Width="20" Height="20"
+                        Background="Transparent" Foreground="White" BorderThickness="0"
+                        Click="CloseButton_Click"/>
+			</StackPanel>
+
+			<!-- 2行目：LB / LT / RB / RT -->
+			<StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+				<Border x:Name="BtnLT" Style="{StaticResource PadButtonStyle}" Width="36" Height="22" CornerRadius="4" Margin="0,0,4,0">
+					<TextBlock Text="LT" Style="{StaticResource PadLabelStyle}" FontSize="10"/>
+				</Border>
+				<Border x:Name="BtnLB" Style="{StaticResource PadButtonStyle}" Width="36" Height="22" CornerRadius="4">
+					<TextBlock Text="LB" Style="{StaticResource PadLabelStyle}" FontSize="10"/>
+				</Border>
+			</StackPanel>
+
+			<StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+				<Border x:Name="BtnRB" Style="{StaticResource PadButtonStyle}" Width="36" Height="22" CornerRadius="4" Margin="0,0,4,0">
+					<TextBlock Text="RB" Style="{StaticResource PadLabelStyle}" FontSize="10"/>
+				</Border>
+				<Border x:Name="BtnRT" Style="{StaticResource PadButtonStyle}" Width="36" Height="22" CornerRadius="4">
+					<TextBlock Text="RT" Style="{StaticResource PadLabelStyle}" FontSize="10"/>
+				</Border>
+			</StackPanel>
+
+			<!-- 3行目：十字キー / システム / ABXY -->
+			<Grid Grid.Row="2" Margin="0,4,0,0">
+				<!-- 左側：十字キー (D-Pad) -->
+				<Grid HorizontalAlignment="Left" VerticalAlignment="Center" Width="84" Height="84">
+					<Border x:Name="BtnUp" Style="{StaticResource PadButtonStyle}" Width="26" Height="26" CornerRadius="4" VerticalAlignment="Top" HorizontalAlignment="Center">
+						<TextBlock Text="▲" Style="{StaticResource PadLabelStyle}" FontSize="10"/>
+					</Border>
+					<Border x:Name="BtnDown" Style="{StaticResource PadButtonStyle}" Width="26" Height="26" CornerRadius="4" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+						<TextBlock Text="▼" Style="{StaticResource PadLabelStyle}" FontSize="10"/>
+					</Border>
+					<Border x:Name="BtnLeft" Style="{StaticResource PadButtonStyle}" Width="26" Height="26" CornerRadius="4" VerticalAlignment="Center" HorizontalAlignment="Left">
+						<TextBlock Text="◀" Style="{StaticResource PadLabelStyle}" FontSize="10"/>
+					</Border>
+					<Border x:Name="BtnRight" Style="{StaticResource PadButtonStyle}" Width="26" Height="26" CornerRadius="4" VerticalAlignment="Center" HorizontalAlignment="Right">
+						<TextBlock Text="▶" Style="{StaticResource PadLabelStyle}" FontSize="10"/>
+					</Border>
+				</Grid>
+
+				<!-- 中央：Back / Start / L3 / R3 -->
+				<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+					<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
+						<Border x:Name="BtnBack" Style="{StaticResource PadButtonStyle}" Width="34" Height="18" CornerRadius="9" Margin="0,0,6,0">
+							<TextBlock Text="VIEW" Style="{StaticResource PadLabelStyle}" FontSize="8"/>
+						</Border>
+						<Border x:Name="BtnStart" Style="{StaticResource PadButtonStyle}" Width="34" Height="18" CornerRadius="9">
+							<TextBlock Text="MENU" Style="{StaticResource PadLabelStyle}" FontSize="8"/>
+						</Border>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+						<Border x:Name="BtnL3" Style="{StaticResource PadButtonStyle}" Width="28" Height="28" Margin="0,0,10,0">
+							<TextBlock Text="L3" Style="{StaticResource PadLabelStyle}" FontSize="10"/>
+						</Border>
+						<Border x:Name="BtnR3" Style="{StaticResource PadButtonStyle}" Width="28" Height="28">
+							<TextBlock Text="R3" Style="{StaticResource PadLabelStyle}" FontSize="10"/>
+						</Border>
+					</StackPanel>
+				</StackPanel>
+
+				<!-- 右側：ABXYボタン -->
+				<Grid HorizontalAlignment="Right" VerticalAlignment="Center" Width="90" Height="90">
+					<Border x:Name="BtnY" Style="{StaticResource PadButtonStyle}" VerticalAlignment="Top" HorizontalAlignment="Center">
+						<TextBlock Text="Y" Style="{StaticResource PadLabelStyle}" Foreground="#FFFFD700"/>
+					</Border>
+					<Border x:Name="BtnA" Style="{StaticResource PadButtonStyle}" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+						<TextBlock Text="A" Style="{StaticResource PadLabelStyle}" Foreground="#FF7CFC00"/>
+					</Border>
+					<Border x:Name="BtnX" Style="{StaticResource PadButtonStyle}" VerticalAlignment="Center" HorizontalAlignment="Left">
+						<TextBlock Text="X" Style="{StaticResource PadLabelStyle}" Foreground="#FF00BFFF"/>
+					</Border>
+					<Border x:Name="BtnB" Style="{StaticResource PadButtonStyle}" VerticalAlignment="Center" HorizontalAlignment="Right">
+						<TextBlock Text="B" Style="{StaticResource PadLabelStyle}" Foreground="#FFFF6347"/>
+					</Border>
+				</Grid>
+			</Grid>
+		</Grid>
+	</Border>
+</Window>

@@ -8,7 +8,7 @@ Module MOD_CONFIG
     End Structure
 
     Public Structure SRT_CONFIG_PROCESS
-        Public NAME As String 'ffxiv_dx11,chrome,notepad
+        Public NAME As String 'ffxiv_dx11,chrome,notepad,Hidemaru
     End Structure
 
     Public Structure SRT_CONFIG_GAMEPAD
