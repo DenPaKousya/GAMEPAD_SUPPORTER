@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="PROCESS_NAME" Type="System.String" Scope="User">
-      <Value Profile="(Default)">Hidemaru</Value>
+      <Value Profile="(Default)">ffxiv_dx11</Value>
     </Setting>
     <Setting Name="GAMEPAD_XINPUT_ID" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">0</Value>
